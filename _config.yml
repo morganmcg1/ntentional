@@ -7,8 +7,9 @@
 # https://learnxinyminutes.com/docs/yaml/
 
 title: ntentional
-description: Morgan McGuire's machine learning journey through blogs and code
+description: Morgan McGuire on applied AI, machine learning experiments and research agents.
 github_username: morganmcg1
+x_username: morgymcg
 # you can comment the below line out if your repo name is not different than your baseurl
 github_repo: "ntentional"
 
@@ -35,12 +36,6 @@ url: "https://www.ntentional.com" #"https://morganmcg1.github.io" # the base hos
 # 3. You must replace the parameter `baseurl` in _action_files/settings.ini with the same value as you set here but WITHOUT QUOTES.
 #
 baseurl: "" # the subpath of your site, e.g. "/blog".
-
-# Github and twitter are optional:
-minima:
-  social_links:
-    twitter: mcgenergy
-    github: morganmcg1
 
 # Set this to true to get LaTeX math equation support
 use_math: 
