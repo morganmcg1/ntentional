@@ -25,32 +25,9 @@
 <script>(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)})(window,document,'script','//www.google-analytics.com/analytics.js','ga');ga('create','G-QM13ZPPXRV','auto');ga('require','displayfeatures');ga('send','pageview');</script>
 
 <link rel="shortcut icon" type="image/x-icon" href="/images/nt.ico">
-<!-- Begin Jekyll SEO tag v2.6.1 -->
-<title>Comprehensive Language Model Fine Tuning, Part 1: 🤗 Datasets library [Updated] | ntentional</title>
-<meta name="generator" content="Jekyll v4.0.0" />
-<meta property="og:title" content="Comprehensive Language Model Fine Tuning, Part 1: 🤗 Datasets library [Updated]" />
-<meta property="og:locale" content="en_US" />
-<meta name="description" content="Get your data ready to train with the 🤗 Datasets library, plus Datasets implementation tips and tricks" />
-<meta property="og:description" content="Get your data ready to train with the 🤗 Datasets library, plus Datasets implementation tips and tricks" />
-<link rel="canonical" href="https://www.ntentional.com/nlp/datasets/tokenization/processing/2020/10/09/comprehensive-datasets.html" />
-<meta property="og:url" content="https://www.ntentional.com/nlp/datasets/tokenization/processing/2020/10/09/comprehensive-datasets.html" />
-<meta property="og:site_name" content="ntentional" />
-<meta property="og:image" content="https://www.ntentional.com/images/datasets.png" />
-<meta property="og:type" content="article" />
-<meta property="article:published_time" content="2020-10-09T00:00:00-05:00" />
-<script type="application/ld+json">
-{"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.ntentional.com/nlp/datasets/tokenization/processing/2020/10/09/comprehensive-datasets.html"},"description":"Get your data ready to train with the 🤗 Datasets library, plus Datasets implementation tips and tricks","image":"https://www.ntentional.com/images/datasets.png","@type":"BlogPosting","url":"https://www.ntentional.com/nlp/datasets/tokenization/processing/2020/10/09/comprehensive-datasets.html","headline":"Comprehensive Language Model Fine Tuning, Part 1: 🤗 Datasets library [Updated]","dateModified":"2020-10-09T00:00:00-05:00","datePublished":"2020-10-09T00:00:00-05:00","@context":"https://schema.org"}</script>
-<!-- End Jekyll SEO tag -->
-
 <link href="https://unpkg.com/@primer/css/dist/primer.css" rel="stylesheet" />
-<link rel="stylesheet" href="//use.fontawesome.com/releases/v5.0.7/css/all.css"><link type="application/atom+xml" rel="alternate" href="https://www.ntentional.com/feed.xml" title="ntentional" /><!-- the google_analytics_id gets auto inserted from the config file -->
-
-
-
-<script>(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)})(window,document,'script','//www.google-analytics.com/analytics.js','ga');ga('create','G-QM13ZPPXRV','auto');ga('require','displayfeatures');ga('send','pageview');</script>
-
-
-
+<link rel="stylesheet" href="//use.fontawesome.com/releases/v5.0.7/css/all.css">
+<link rel="stylesheet" href="/assets/css/profile.css">
 <script>
 function wrap_img(fn) {
     if (document.attachEvent ? document.readyState === "complete" : document.readyState !== "loading") {
@@ -92,7 +69,7 @@ window.onload = wrap_img;
           </span>
         </label>
 
-        <div class="trigger"><a class="page-link" href="/about/">Morgan (Me)</a><a class="page-link" href="/search/">Search</a><a class="page-link" href="/categories/">Tags</a></div>
+        <div class="trigger"><a class="page-link" href="/about/">About</a><a class="page-link" href="/search/">Search</a><a class="page-link" href="/categories/">Tags</a></div>
       </nav></div>
 </header>
 <main class="page-content" aria-label="Content">
@@ -179,7 +156,7 @@ window.onload = wrap_img;
     <strong>Note: </strong>Click the colab button to open this notebook in Google Colab and run it end to end. This script was written with Transformers 3.3.1, Datasets 1.1 and Pytorch 1.6
 </div></li>
 </ul>
-<p>I would love to hear your feedback, what could have been written better or clearer, let me know what you think on twitter: <strong><a href="www.twitter.com/mcgenergy">@mcgenergy</a></strong></p>
+<p>I would love to hear your feedback, what could have been written better or clearer, let me know what you think on X: <strong><a href="https://x.com/morgymcg">@morgymcg</a></strong></p>
 
 </div>
 </div>
@@ -918,7 +895,7 @@ Copy-and-paste the text below in your GitHub issue and FILL OUT the two last poi
 <h3 id="[UPDATE]-Using-normalizers-from-the-tokenizers-library-for-your-preprocessing">[UPDATE] Using <code>normalizers</code> from the <code>tokenizers</code> library for your preprocessing<a class="anchor-link" href="#[UPDATE]-Using-normalizers-from-the-tokenizers-library-for-your-preprocessing"> </a></h3><p>The day I originally published this article, Sylvain Gugger at HuggingFace also tweeted that the <code>tokenizers</code> library had been updated, including <a href="https://huggingface.co/docs/tokenizers/python/latest/pipeline.html">updated docs</a>
 
 <center>
-    <div class="jekyll-twitter-plugin"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">Well there go half of the processing functions I mentioned 😅 <br /><br />Stoked about the Normalizers and Pre-Tokenizers though, was one of the things I thought was missing (or maybe it was there and I missed it)<a href="https://t.co/gSheva9I2p">https://t.co/gSheva9I2p</a></p>&mdash; Morgan McGuire (@mcgenergy) <a href="https://twitter.com/mcgenergy/status/1314704571512451072?ref_src=twsrc%5Etfw">October 9, 2020</a></blockquote>
+    <div class="jekyll-twitter-plugin"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">Well there go half of the processing functions I mentioned 😅 <br /><br />Stoked about the Normalizers and Pre-Tokenizers though, was one of the things I thought was missing (or maybe it was there and I missed it)<a href="https://t.co/gSheva9I2p">https://t.co/gSheva9I2p</a></p>&mdash; Morgan McGuire (@morgymcg) <a href="https://x.com/morgymcg/status/1314704571512451072?ref_src=twsrc%5Etfw">October 9, 2020</a></blockquote>
 <script async="" src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 </div>
 </center>
@@ -1267,7 +1244,7 @@ The new docs outline a number of "<strong>normalizer</strong>" functions similar
 <li>Training on TPUs</li>
 <li>Saving your model model</li>
 </ul>
-<h1 id="Thanks-for-Reading-This-Far-&#128591;">Thanks for Reading This Far &#128591;<a class="anchor-link" href="#Thanks-for-Reading-This-Far-&#128591;"> </a></h1><p>As always, I would love to hear your feedback, what could have been written better or clearer, you can find me on twitter: <strong><a href="www.twitter.com/mcgenergy">@mcgenergy</a></strong></p>
+<h1 id="Thanks-for-Reading-This-Far-&#128591;">Thanks for Reading This Far &#128591;<a class="anchor-link" href="#Thanks-for-Reading-This-Far-&#128591;"> </a></h1><p>As always, I would love to hear your feedback, what could have been written better or clearer, you can find me on X: <strong><a href="https://x.com/morgymcg">@morgymcg</a></strong></p>
 
 </div>
 </div>
@@ -1283,32 +1260,13 @@ The new docs outline a number of "<strong>normalizer</strong>" functions similar
   </div><a class="u-url" href="/nlp/datasets/tokenization/processing/2020/10/09/comprehensive-datasets.html" hidden></a>
 </article>
       </div>
-    </main><footer class="site-footer h-card">
-  <data class="u-url" href="/"></data>
-
-  <div class="wrapper">
-
-    <div class="footer-col-wrapper">
-      <div class="footer-col">
-        <p class="feed-subscribe">
-          <a href="/feed.xml">
-            <svg class="svg-icon orange">
-              <use xlink:href="/assets/minima-social-icons.svg#rss"></use>
-            </svg><span>Subscribe</span>
-          </a>
-        </p>
-      </div>
-      <div class="footer-col">
-        <p>Morgan McGuire&#39;s machine learning journey through blogs and code</p>
-      </div>
-    </div>
-
-    <div class="social-links"><ul class="social-media-list"><li><a rel="me" href="https://github.com/morganmcg1" title="morganmcg1"><svg class="svg-icon grey"><use xlink:href="/assets/minima-social-icons.svg#github"></use></svg></a></li><li><a rel="me" href="https://twitter.com/mcgenergy" title="mcgenergy"><svg class="svg-icon grey"><use xlink:href="/assets/minima-social-icons.svg#twitter"></use></svg></a></li></ul>
-</div>
-
+    </main><footer class="site-footer">
+  <div class="wrapper profile-links">
+    <span>Morgan McGuire</span>
+    <a rel="me" href="https://x.com/morgymcg">@morgymcg on X</a>
+    <a rel="me" href="https://github.com/morganmcg1">GitHub</a>
+    <a href="/feed.xml">Subscribe</a>
   </div>
-
 </footer>
 </body>
-
 </html>

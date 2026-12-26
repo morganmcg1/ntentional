@@ -1,4 +1,19 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.0.0">Jekyll</generator><link href="https://www.ntentional.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.ntentional.com/" rel="alternate" type="text/html" /><updated>2021-02-11T05:34:23-06:00</updated><id>https://www.ntentional.com/feed.xml</id><title type="html">ntentional</title><subtitle>Morgan McGuire's machine learning journey through blogs and code</subtitle><entry><title type="html">Reproducing Reformer: Our Team Experience</title><link href="https://www.ntentional.com/nlp/reformer/transformers/language-modelling/2021/02/11/reformer-reproducibility-challenge.html" rel="alternate" type="text/html" title="Reproducing Reformer: Our Team Experience" /><published>2021-02-11T00:00:00-06:00</published><updated>2021-02-11T00:00:00-06:00</updated><id>https://www.ntentional.com/nlp/reformer/transformers/language-modelling/2021/02/11/reformer-reproducibility-challenge</id><content type="html" xml:base="https://www.ntentional.com/nlp/reformer/transformers/language-modelling/2021/02/11/reformer-reproducibility-challenge.html">&lt;!--
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.0.0">Jekyll</generator><link href="https://www.ntentional.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.ntentional.com/" rel="alternate" type="text/html" /><updated>2026-12-26T00:00:00+00:00</updated><id>https://www.ntentional.com/feed.xml</id><title type="html">ntentional</title><subtitle>Morgan McGuire on applied AI, machine learning experiments and research agents.</subtitle><entry><title type="html">When should a training run wake an AI agent?</title><link href="https://www.ntentional.com/senpai/" rel="alternate" type="text/html" title="When should a training run wake an AI agent?" /><published>2026-12-26T00:00:00+00:00</published><updated>2026-12-26T00:00:00+00:00</updated><id>https://www.ntentional.com/senpai/</id><author><name>Morgan McGuire</name></author><content type="html" xml:base="https://www.ntentional.com/senpai/">&lt;p&gt;A training job prints another line of output. The loss has fallen a little. Training is still on track. What should the agent that launched the job do?&lt;/p&gt;
+&lt;p&gt;Probably nothing. But by the time the agent works that out, you’ve already paid for it to read the update.&lt;/p&gt;
+&lt;p&gt;Thomas Capelle, Justin Hodges and I worked on &lt;a href=&quot;https://wandb.github.io/senpai/&quot;&gt;SENPAI&lt;/a&gt;, a system that lets AI agents run machine learning experiments. We used it to train models that predict how air flows around cars and wings. Some training runs last for hours, so the agents need a way to find out when something goes wrong.&lt;/p&gt;
+&lt;h2 id=&quot;the-cost-of-checking-in&quot;&gt;The cost of checking in&lt;/h2&gt;
+&lt;p&gt;During development, agents used &lt;code&gt;tail -f&lt;/code&gt; and &lt;code&gt;grep&lt;/code&gt; to watch training logs. Each matching line could bring an agent back into the conversation.&lt;/p&gt;
+&lt;p&gt;Over one 24-hour period, 57 agents received &lt;strong&gt;28,247 alerts&lt;/strong&gt; and sent &lt;strong&gt;28,246 responses&lt;/strong&gt;. The median response involved reading roughly 110,000 cached tokens for just 347 new input tokens.&lt;/p&gt;
+&lt;p&gt;That works out to one response about every three seconds across the group, for an entire day.&lt;/p&gt;
+&lt;h2 id=&quot;which-updates-deserve-a-response&quot;&gt;Which updates deserve a response?&lt;/h2&gt;
+&lt;p&gt;An alert earns its place when the agent can act on it. Here are three examples.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;A job crashes. The agent can inspect the traceback and decide whether to retry.&lt;/li&gt;
+&lt;li&gt;A model beats the baseline. The agent can check the result against the evaluation criteria.&lt;/li&gt;
+&lt;li&gt;Training finishes. The agent can link the run and its metrics back to the pull request that proposed the experiment.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;And if the loss has fallen a little? Log it. The agent can read the curve when there’s a decision to make.&lt;/p&gt;
+&lt;p&gt;The full measurements are in &lt;a href=&quot;https://wandb.github.io/senpai/assets/senpai-icml2026-paper.pdf#page=7&quot;&gt;section 5.3 of our ICML 2026 AI for Science workshop paper&lt;/a&gt;. The &lt;a href=&quot;https://github.com/wandb/senpai&quot;&gt;SENPAI code is on GitHub&lt;/a&gt;.&lt;/p&gt;</content><category term="agents" /><category term="research" /><summary type="html">We set 57 SENPAI agents to watch training logs. In 24 hours, they replied 28,246 times.</summary></entry><entry><title type="html">Reproducing Reformer: Our Team Experience</title><link href="https://www.ntentional.com/nlp/reformer/transformers/language-modelling/2021/02/11/reformer-reproducibility-challenge.html" rel="alternate" type="text/html" title="Reproducing Reformer: Our Team Experience" /><published>2021-02-11T00:00:00-06:00</published><updated>2021-02-11T00:00:00-06:00</updated><id>https://www.ntentional.com/nlp/reformer/transformers/language-modelling/2021/02/11/reformer-reproducibility-challenge</id><content type="html" xml:base="https://www.ntentional.com/nlp/reformer/transformers/language-modelling/2021/02/11/reformer-reproducibility-challenge.html">&lt;!--
 #################################################
 ### THIS FILE WAS AUTOGENERATED! DO NOT EDIT! ###
 #################################################
@@ -72,7 +87,7 @@
 &lt;/div&gt;
 &lt;div class=&quot;cell border-box-sizing text_cell rendered&quot;&gt;&lt;div class=&quot;inner_cell&quot;&gt;
 &lt;div class=&quot;text_cell_render border-box-sizing rendered_html&quot;&gt;
-&lt;h1 id=&quot;Thanks-for-Reading-This-Far-&amp;#128591;&quot;&gt;Thanks for Reading This Far &amp;#128591;&lt;a class=&quot;anchor-link&quot; href=&quot;#Thanks-for-Reading-This-Far-&amp;#128591;&quot;&gt; &lt;/a&gt;&lt;/h1&gt;&lt;p&gt;As always, I would love to hear your feedback, what could have been written better or clearer, you can find me on twitter: &lt;strong&gt;&lt;a href=&quot;www.twitter.com/mcgenergy&quot;&gt;@mcgenergy&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;h1 id=&quot;Thanks-for-Reading-This-Far-&amp;#128591;&quot;&gt;Thanks for Reading This Far &amp;#128591;&lt;a class=&quot;anchor-link&quot; href=&quot;#Thanks-for-Reading-This-Far-&amp;#128591;&quot;&gt; &lt;/a&gt;&lt;/h1&gt;&lt;p&gt;As always, I would love to hear your feedback, what could have been written better or clearer, you can find me on X: &lt;strong&gt;&lt;a href=&quot;https://x.com/morgymcg&quot;&gt;@morgymcg&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
 
 &lt;/div&gt;
 &lt;/div&gt;
@@ -112,7 +127,7 @@
     &lt;strong&gt;Note: &lt;/strong&gt;Click the colab button to open this notebook in Google Colab and run it end to end. This script was written with Transformers 3.3.1, Datasets 1.1 and Pytorch 1.6
 &lt;/div&gt;&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;I would love to hear your feedback, what could have been written better or clearer, let me know what you think on twitter: &lt;strong&gt;&lt;a href=&quot;www.twitter.com/mcgenergy&quot;&gt;@mcgenergy&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;I would love to hear your feedback, what could have been written better or clearer, let me know what you think on X: &lt;strong&gt;&lt;a href=&quot;https://x.com/morgymcg&quot;&gt;@morgymcg&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
 
 &lt;/div&gt;
 &lt;/div&gt;
@@ -851,7 +866,7 @@ Copy-and-paste the text below in your GitHub issue and FILL OUT the two last poi
 &lt;h3 id=&quot;[UPDATE]-Using-normalizers-from-the-tokenizers-library-for-your-preprocessing&quot;&gt;[UPDATE] Using &lt;code&gt;normalizers&lt;/code&gt; from the &lt;code&gt;tokenizers&lt;/code&gt; library for your preprocessing&lt;a class=&quot;anchor-link&quot; href=&quot;#[UPDATE]-Using-normalizers-from-the-tokenizers-library-for-your-preprocessing&quot;&gt; &lt;/a&gt;&lt;/h3&gt;&lt;p&gt;The day I originally published this article, Sylvain Gugger at HuggingFace also tweeted that the &lt;code&gt;tokenizers&lt;/code&gt; library had been updated, including &lt;a href=&quot;https://huggingface.co/docs/tokenizers/python/latest/pipeline.html&quot;&gt;updated docs&lt;/a&gt;
 
 &lt;center&gt;
-    &lt;div class=&quot;jekyll-twitter-plugin&quot;&gt;&lt;blockquote class=&quot;twitter-tweet&quot;&gt;&lt;p lang=&quot;en&quot; dir=&quot;ltr&quot;&gt;Well there go half of the processing functions I mentioned 😅 &lt;br /&gt;&lt;br /&gt;Stoked about the Normalizers and Pre-Tokenizers though, was one of the things I thought was missing (or maybe it was there and I missed it)&lt;a href=&quot;https://t.co/gSheva9I2p&quot;&gt;https://t.co/gSheva9I2p&lt;/a&gt;&lt;/p&gt;&amp;mdash; Morgan McGuire (@mcgenergy) &lt;a href=&quot;https://twitter.com/mcgenergy/status/1314704571512451072?ref_src=twsrc%5Etfw&quot;&gt;October 9, 2020&lt;/a&gt;&lt;/blockquote&gt;
+    &lt;div class=&quot;jekyll-twitter-plugin&quot;&gt;&lt;blockquote class=&quot;twitter-tweet&quot;&gt;&lt;p lang=&quot;en&quot; dir=&quot;ltr&quot;&gt;Well there go half of the processing functions I mentioned 😅 &lt;br /&gt;&lt;br /&gt;Stoked about the Normalizers and Pre-Tokenizers though, was one of the things I thought was missing (or maybe it was there and I missed it)&lt;a href=&quot;https://t.co/gSheva9I2p&quot;&gt;https://t.co/gSheva9I2p&lt;/a&gt;&lt;/p&gt;&amp;mdash; Morgan McGuire (@morgymcg) &lt;a href=&quot;https://x.com/morgymcg/status/1314704571512451072?ref_src=twsrc%5Etfw&quot;&gt;October 9, 2020&lt;/a&gt;&lt;/blockquote&gt;
 &lt;script async=&quot;&quot; src=&quot;https://platform.twitter.com/widgets.js&quot; charset=&quot;utf-8&quot;&gt;&lt;/script&gt;
 &lt;/div&gt;
 &lt;/center&gt;
@@ -1200,7 +1215,7 @@ The new docs outline a number of &quot;&lt;strong&gt;normalizer&lt;/strong&gt;&q
 &lt;li&gt;Training on TPUs&lt;/li&gt;
 &lt;li&gt;Saving your model model&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h1 id=&quot;Thanks-for-Reading-This-Far-&amp;#128591;&quot;&gt;Thanks for Reading This Far &amp;#128591;&lt;a class=&quot;anchor-link&quot; href=&quot;#Thanks-for-Reading-This-Far-&amp;#128591;&quot;&gt; &lt;/a&gt;&lt;/h1&gt;&lt;p&gt;As always, I would love to hear your feedback, what could have been written better or clearer, you can find me on twitter: &lt;strong&gt;&lt;a href=&quot;www.twitter.com/mcgenergy&quot;&gt;@mcgenergy&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;h1 id=&quot;Thanks-for-Reading-This-Far-&amp;#128591;&quot;&gt;Thanks for Reading This Far &amp;#128591;&lt;a class=&quot;anchor-link&quot; href=&quot;#Thanks-for-Reading-This-Far-&amp;#128591;&quot;&gt; &lt;/a&gt;&lt;/h1&gt;&lt;p&gt;As always, I would love to hear your feedback, what could have been written better or clearer, you can find me on X: &lt;strong&gt;&lt;a href=&quot;https://x.com/morgymcg&quot;&gt;@morgymcg&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
 
 &lt;/div&gt;
 &lt;/div&gt;
@@ -1277,7 +1292,7 @@ The new docs outline a number of &quot;&lt;strong&gt;normalizer&lt;/strong&gt;&q
 
 &lt;div class=&quot;cell border-box-sizing text_cell rendered&quot;&gt;&lt;div class=&quot;inner_cell&quot;&gt;
 &lt;div class=&quot;text_cell_render border-box-sizing rendered_html&quot;&gt;
-&lt;h2 id=&quot;Thanks-for-Reading-&amp;#128515;&quot;&gt;Thanks for Reading &amp;#128515;&lt;a class=&quot;anchor-link&quot; href=&quot;#Thanks-for-Reading-&amp;#128515;&quot;&gt; &lt;/a&gt;&lt;/h2&gt;&lt;p&gt;As always, I would love to hear if you have any comments, thoughts or criticisms, you can find me on Twitter at &lt;a href=&quot;www.twitter.com/mcgenergy&quot;&gt;@mcgenergy&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id=&quot;Thanks-for-Reading-&amp;#128515;&quot;&gt;Thanks for Reading &amp;#128515;&lt;a class=&quot;anchor-link&quot; href=&quot;#Thanks-for-Reading-&amp;#128515;&quot;&gt; &lt;/a&gt;&lt;/h2&gt;&lt;p&gt;As always, I would love to hear if you have any comments, thoughts or criticisms, you can find me on X at &lt;a href=&quot;https://x.com/morgymcg&quot;&gt;@morgymcg&lt;/a&gt;&lt;/p&gt;
 
 &lt;/div&gt;
 &lt;/div&gt;
@@ -1435,7 +1450,7 @@ dataset = load_dataset('csv', data_files='my_file.csv')&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
 &lt;div class=&quot;cell border-box-sizing text_cell rendered&quot;&gt;&lt;div class=&quot;inner_cell&quot;&gt;
 &lt;div class=&quot;text_cell_render border-box-sizing rendered_html&quot;&gt;
-&lt;h2 id=&quot;Thanks-for-Reading-&amp;#128515;&quot;&gt;Thanks for Reading &amp;#128515;&lt;a class=&quot;anchor-link&quot; href=&quot;#Thanks-for-Reading-&amp;#128515;&quot;&gt; &lt;/a&gt;&lt;/h2&gt;&lt;p&gt;As always, I would love to hear if you have any comments, thoughts or criticisms, you can find me on Twitter at &lt;a href=&quot;www.twitter.com/mcgenergy&quot;&gt;@mcgenergy&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id=&quot;Thanks-for-Reading-&amp;#128515;&quot;&gt;Thanks for Reading &amp;#128515;&lt;a class=&quot;anchor-link&quot; href=&quot;#Thanks-for-Reading-&amp;#128515;&quot;&gt; &lt;/a&gt;&lt;/h2&gt;&lt;p&gt;As always, I would love to hear if you have any comments, thoughts or criticisms, you can find me on X at &lt;a href=&quot;https://x.com/morgymcg&quot;&gt;@morgymcg&lt;/a&gt;&lt;/p&gt;
 &lt;h2 id=&quot;[Appendix]&quot;&gt;[Appendix]&lt;a class=&quot;anchor-link&quot; href=&quot;#[Appendix]&quot;&gt; &lt;/a&gt;&lt;/h2&gt;&lt;h2 id=&quot;Code:&quot;&gt;Code:&lt;a class=&quot;anchor-link&quot; href=&quot;#Code:&quot;&gt; &lt;/a&gt;&lt;/h2&gt;&lt;p&gt;For those curious, you can peek the code used in testing this below 👇&lt;/p&gt;
 
 &lt;/div&gt;
@@ -3212,7 +3227,7 @@ xhr.send();
 &lt;div class=&quot;cell border-box-sizing text_cell rendered&quot;&gt;&lt;div class=&quot;inner_cell&quot;&gt;
 &lt;div class=&quot;text_cell_render border-box-sizing rendered_html&quot;&gt;
 &lt;h2 id=&quot;Summary&quot;&gt;Summary&lt;a class=&quot;anchor-link&quot; href=&quot;#Summary&quot;&gt; &lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Hopefully this gives you a sense of how you can explore and clean up large, noisy text datasets. You can open this notebook on github and test it for your own text dataset.&lt;/p&gt;
-&lt;p&gt;As always, I would love to hear your feedback, what could have been written better or clearer, you can find me on twitter: &lt;a href=&quot;www.twitter.com/mcgenergy&quot;&gt;@mcgenergy&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;As always, I would love to hear your feedback, what could have been written better or clearer, you can find me on X: &lt;a href=&quot;https://x.com/morgymcg&quot;&gt;@morgymcg&lt;/a&gt;&lt;/p&gt;
 
 &lt;/div&gt;
 &lt;/div&gt;
@@ -3287,7 +3302,7 @@ xhr.send();
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 id=&quot;Contributing&quot;&gt;Contributing&lt;a class=&quot;anchor-link&quot; href=&quot;#Contributing&quot;&gt; &lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;Contributing is as easy as submitting a pull request on Github. Alternatively you can find me on twitter at &lt;a href=&quot;www.twitter.com/mcgenergy&quot;&gt;@mcgenergy&lt;/a&gt; and I can help update the site with your contibution.&lt;/li&gt;
+&lt;li&gt;Contributing is as easy as submitting a pull request on Github. Alternatively you can find me on X at &lt;a href=&quot;https://x.com/morgymcg&quot;&gt;@morgymcg&lt;/a&gt; and I can help update the site with your contibution.&lt;/li&gt;
 &lt;/ul&gt;
 
 &lt;/div&gt;
@@ -3474,7 +3489,7 @@ for layer in transformer.layers:
 &lt;li&gt;Adding zero-padding (widely used already) implicitly delivers positional information and imrproves vision performance&lt;/li&gt;
 &lt;li&gt;Deeper models can better encode positional information&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2 id=&quot;Thanks-for-Reading-&amp;#128515;&quot;&gt;Thanks for Reading &amp;#128515;&lt;a class=&quot;anchor-link&quot; href=&quot;#Thanks-for-Reading-&amp;#128515;&quot;&gt; &lt;/a&gt;&lt;/h2&gt;&lt;p&gt;As always, I would love to hear if you have any comments, thoughts or criticisms at &lt;strong&gt;&lt;a href=&quot;www.twitter.com/mcgenergy&quot;&gt;@mcgenergy&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;h2 id=&quot;Thanks-for-Reading-&amp;#128515;&quot;&gt;Thanks for Reading &amp;#128515;&lt;a class=&quot;anchor-link&quot; href=&quot;#Thanks-for-Reading-&amp;#128515;&quot;&gt; &lt;/a&gt;&lt;/h2&gt;&lt;p&gt;As always, I would love to hear if you have any comments, thoughts or criticisms at &lt;strong&gt;&lt;a href=&quot;https://x.com/morgymcg&quot;&gt;@morgymcg&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
 
 &lt;/div&gt;
 &lt;/div&gt;
@@ -3590,12 +3605,12 @@ for layer in transformer.layers:
 &lt;/ul&gt;
 &lt;h2 id=&quot;To-Close&quot;&gt;To Close&lt;a class=&quot;anchor-link&quot; href=&quot;#To-Close&quot;&gt; &lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Research work on efficient NLP is moving rapidly and it was fascinating to see so many different approaches on display at ICLR this year, myself and my single GPU are super excited to see how fast things will develop this year 😆&lt;/p&gt;
 &lt;p&gt;This was also the first ML conference I attended and found the (covid-caused) virtual format to work exceptionally well, my huge congrates to all of the organisers involved in pulling off a massive amount of work in such a short amount of time!&lt;/p&gt;
-&lt;p&gt;As always, I would love to hear if you have any comments, thoughts or criticisms at &lt;strong&gt;&lt;a href=&quot;www.twitter.com/mcgenergy&quot;&gt;@mcgenergy&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;As always, I would love to hear if you have any comments, thoughts or criticisms at &lt;strong&gt;&lt;a href=&quot;https://x.com/morgymcg&quot;&gt;@morgymcg&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
 
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;/div&gt;</content><author><name>Morgan McGuire</name></author><summary type="html"></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://www.ntentional.com/images/iclr_logo.png" /><media:content medium="image" url="https://www.ntentional.com/images/iclr_logo.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">FastHugs: Language Modelling with Tranformers and Fastai</title><link href="https://www.ntentional.com/nlp/transformers/training%20technique/classification/2020/04/24/fasthugs_language_model.html" rel="alternate" type="text/html" title="FastHugs: Language Modelling with Tranformers and Fastai" /><published>2020-04-24T00:00:00-05:00</published><updated>2020-04-24T00:00:00-05:00</updated><id>https://www.ntentional.com/nlp/transformers/training%20technique/classification/2020/04/24/fasthugs_language_model</id><content type="html" xml:base="https://www.ntentional.com/nlp/transformers/training%20technique/classification/2020/04/24/fasthugs_language_model.html">&lt;!--
+&lt;/div&gt;</content><author><name>Morgan McGuire</name></author><summary type="html"></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://www.ntentional.com/images/iclr_logo.png" /><media:content medium="image" url="https://www.ntentional.com/images/iclr_logo.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">FastHugs: Language Modelling with Transformers and Fastai</title><link href="https://www.ntentional.com/nlp/transformers/training%20technique/classification/2020/04/24/fasthugs_language_model.html" rel="alternate" type="text/html" title="FastHugs: Language Modelling with Transformers and Fastai" /><published>2020-04-24T00:00:00-05:00</published><updated>2020-04-24T00:00:00-05:00</updated><id>https://www.ntentional.com/nlp/transformers/training%20technique/classification/2020/04/24/fasthugs_language_model</id><content type="html" xml:base="https://www.ntentional.com/nlp/transformers/training%20technique/classification/2020/04/24/fasthugs_language_model.html">&lt;!--
 #################################################
 ### THIS FILE WAS AUTOGENERATED! DO NOT EDIT! ###
 #################################################
@@ -5470,7 +5485,7 @@ for layer in transformer.layers:
 &lt;/div&gt;
 &lt;div class=&quot;cell border-box-sizing text_cell rendered&quot;&gt;&lt;div class=&quot;inner_cell&quot;&gt;
 &lt;div class=&quot;text_cell_render border-box-sizing rendered_html&quot;&gt;
-&lt;h2 id=&quot;Give-me-a-shout-&amp;#128227;&quot;&gt;Give me a shout &amp;#128227;&lt;a class=&quot;anchor-link&quot; href=&quot;#Give-me-a-shout-&amp;#128227;&quot;&gt; &lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Thats it for this, I hope you found it useful and learned a thing or two. If you have any questions or would like to get in touch you can find me on Twitter &lt;a href=&quot;www.twitter.com/mcgenergy&quot;&gt;@mcgenergy&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id=&quot;Give-me-a-shout-&amp;#128227;&quot;&gt;Give me a shout &amp;#128227;&lt;a class=&quot;anchor-link&quot; href=&quot;#Give-me-a-shout-&amp;#128227;&quot;&gt; &lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Thats it for this, I hope you found it useful and learned a thing or two. If you have any questions or would like to get in touch you can find me on X &lt;a href=&quot;https://x.com/morgymcg&quot;&gt;@morgymcg&lt;/a&gt;&lt;/p&gt;
 
 &lt;/div&gt;
 &lt;/div&gt;
